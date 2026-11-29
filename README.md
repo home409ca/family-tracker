@@ -1,6 +1,6 @@
 # Family Tracker
 
-Aplikacja Android 0.2.6 i integracja Home Assistant 0.2.5.
+Aplikacja Android 0.2.10 i integracja Home Assistant 0.2.5. Dołączona APK obsługuje Home Assistant pod adresem https://haos.zareba.ovh.
 
 Family Tracker przesyła pozycję telefonu z Androidem do Home Assistanta. Opcjonalnie udostępnia poziom baterii, stan ładowania i nazwę sieci Wi-Fi.
 
@@ -25,13 +25,21 @@ Instalacja ręczna polega na skopiowaniu folderu `custom_components/family_track
 
 Na stronie telefonu w Home Assistancie wybierz **Poproś o aktualną lokalizację**. Bez Firebase telefon odbierze polecenie przy synchronizacji, jeśli jest ono nadal ważne. Z Firebase telefon może dostać sygnał również przy zablokowanym ekranie.
 
-Dołączona APK zawiera konfigurację klienta FCM dla projektu właściciela repozytorium. Aby uruchomić FCM, umieść klucz JSON konta usługi tego projektu w `.storage/family_tracker_fcm.json` w katalogu konfiguracji HA. Następnie wpisz identyfikator tego samego projektu w **Family Tracker → ⋮ → Konfiguruj ponownie**. Prywatny klucz konta usługi przechowuj w Home Assistancie.
+Dołączona APK zawiera konfigurację klienta FCM dla projektu właściciela repozytorium. Rejestrację telefonu w Firebase uruchamia po sparowaniu i połączeniu z dozwolonym HA. Aby uruchomić FCM, umieść klucz JSON konta usługi tego projektu w `.storage/family_tracker_fcm.json` w katalogu konfiguracji HA. Następnie wpisz identyfikator tego samego projektu w **Family Tracker → ⋮ → Konfiguruj ponownie**. Prywatny klucz konta usługi przechowuj w Home Assistancie.
 
 - **Firebase** w sekcji **Połączenie i raportowanie** w aplikacji pokazuje czas ostatniej udanej rejestracji telefonu w HA.
 - **Ostatni sygnał Firebase** w tej samej sekcji pokazuje czas odebrania sygnału FCM.
 - **Ostatnie potwierdzenie Firebase** w diagnostyce telefonu w HA pokazuje czas, kiedy HA otrzymał potwierdzenie z telefonu.
 - **Ostatnia lokalizacja na żądanie** w tej samej sekcji pokazuje czas odbioru pomiaru GPS wykonanego na żądanie.
 
+## Praca w tle
+
+W aplikacji otwórz **Ustawienia → Praca w tle**. Sprawdź dostęp do dokładnej lokalizacji także w tle, ograniczenia baterii i transmisji danych oraz powiadomienia. Statusy odświeżają się po powrocie z ustawień Androida.
+
+Na Samsungu otwórz **Bateria → Limity użycia w tle → Nigdy nie usypiaj aplikacji automatycznie** i dodaj Family Tracker. Aplikacja wyświetla tę instrukcję na Samsungach. Wyjątek od optymalizacji Androida zatwierdzisz w oknie systemowym.
+
+Aby sprawdzić uruchamianie po restarcie, odblokuj telefon raz bez otwierania Family Trackera. Po chwili sprawdź raport w HA. Przy kolejnym otwarciu aplikacji możesz sprawdzić **Ostatni automatyczny start** w ustawieniach.
+
 ## Aktualizacje APK
 
-Przycisk **Aktualizuj** w aplikacji sprawdza plik `FamilyTracker.apk` w głównym katalogu gałęzi `main`. Kolejne wydania APK zachowują tę nazwę i podpis. Instalację aktualizacji zatwierdzasz na telefonie.
+W zakładce **Aktualizacje** wybierz **Pobierz aktualizację**. Aplikacja pobiera `FamilyTracker.apk` bezpośrednio z głównego katalogu gałęzi `main` i otwiera instalator Androida po sprawdzeniu wersji i podpisu. Kolejne wydania APK zachowują tę nazwę i podpis. Instalację zatwierdzasz na telefonie.
