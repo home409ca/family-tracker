@@ -1,7 +1,5 @@
 # Family Tracker
 
-Aplikacja Android 0.2.10 i integracja Home Assistant 0.2.5. Dołączona APK obsługuje Home Assistant pod adresem https://haos.zareba.ovh.
-
 Family Tracker przesyła pozycję telefonu z Androidem do Home Assistanta. Opcjonalnie udostępnia poziom baterii, stan ładowania i nazwę sieci Wi-Fi.
 
 ## Instalacja w Home Assistancie
